@@ -43,12 +43,11 @@ GOLD_SQL_PATH  = SPIDER_DIR / "dev_gold.sql"
 
 # ── Configuration ─────────────────────────────────────────────────────────────
 # Use all 1034 examples from Spider dev set.
-# Few-shot examples in SCoT/CoT prompts are drawn exclusively from the Spider
-# TRAINING set databases (department_management, flight_1,
-# employee_hire_evaluation, car_1, world_1), which do NOT appear in the dev set.
-# This provides the same evaluation protocol as DIN-SQL and DAIL-SQL:
-#   - In-context examples: Spider TRAIN set
-#   - Evaluation: full Spider DEV set (1034 examples, zero contamination)
+# KNOWN ISSUE: the few-shot examples overlap this evaluation set.
+# SCoT uses department_management and flight_1 (not in the dev set), but also
+# employee_hire_evaluation, car_1 and world_1, which ARE dev databases.
+# The QDecomp prompts use a table from tvshow, also a dev database.
+# See "Known Limitations" in README.md.
 NUM_SAMPLES   = 1034   # Full Spider dev set
 RANDOM_SEED   = 42     # Fixed seed for reproducibility (reported in paper)
 

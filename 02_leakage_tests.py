@@ -1,9 +1,9 @@
 """
 02_leakage_tests.py
 ===================
-Automated data integrity and leakage validation tests.
+Automated data integrity checks for the evaluation set.
 
-Runs before any LLM experiment to guarantee the test set is clean.
+These do NOT check whether few-shot examples overlap the evaluation databases.
 All assertions are logged with pass/fail status for journal audit trail.
 
 Tests performed
