@@ -763,12 +763,12 @@ SLEEP_EVERY = 10
 
 # UPDATE E: Added 3 new patterns (UNION, EXCEPT, INTERSECT)
 # ─────────────────────────────────────────────────────────────────────────────
-# FEW_SHOT_PLAN — all examples are drawn from the Spider TRAINING set.
-# None of these databases appear in the Spider DEV set used for evaluation.
-# This ensures strict separation between in-context learning and evaluation,
-# consistent with DIN-SQL (Pourreza & Rafiei, 2023) and DAIL-SQL (Gao et al., 2023).
-# Training databases used: department_management, flight_1,
-#   employee_hire_evaluation, car_1, world_1
+# FEW_SHOT_PLAN — KNOWN ISSUE: some examples overlap the evaluation set.
+# Not in the Spider dev set: department_management, flight_1
+# In the Spider dev set:     employee_hire_evaluation, car_1, world_1
+# The "(TRAIN)" labels inside the prompt below are wrong for those three. The
+# prompt text is left unchanged so it still matches the reported runs.
+# See "Known Limitations" in README.md.
 # ─────────────────────────────────────────────────────────────────────────────
 FEW_SHOT_PLAN = """# SCoT Plan (few-shot) — examples from Spider TRAIN set only
 
